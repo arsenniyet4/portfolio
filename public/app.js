@@ -5,12 +5,33 @@
    ============================================================ */
 const PROJECTS = [
   {
-    id: 6,
+    id: 1,
+    name: 'Goofy Snake',
+    bgImage: 'images/goofy-snake.png',
+    hideOverlay: true,
+    link: 'https://goofy-snake.duckdns.org/',
+  },
+  {
+    id: 2,
     name: 'Stock Alert System',
     bgImage: 'proj-stock-alert-system/images/stock-alert-system-tile-bg.png',
     paddedBg: true,
     hideOverlay: true,
-    link: 'proj-stock-alert-system/index.html',
+    link: 'https://stock-alert-system.duckdns.org/',
+  },
+  {
+    id: 3,
+    name: 'Antivirus Server',
+    bgImage: 'images/antivirus-server.png',
+    hideOverlay: true,
+    link: 'https://virus-scanner.delightfulmushroom-935c5526.eastus.azurecontainerapps.io/',
+  },
+  {
+    id: 4,
+    name: 'Quantitative Portfolio Platform',
+    bgImage: 'images/quantitative-portfolio-platform.png',
+    hideOverlay: true,
+    link: 'https://finance-bro.pages.dev/',
   },
 ];
 
@@ -67,7 +88,11 @@ function buildProjectItemHTML(project) {
       ${tagsHTML}
     </div>`;
   const tileWrapped = project.link
-    ? `<a href="${project.link}" class="project-tile__link">${tileInner}</a>`
+    ? `<a href="${project.link}" class="project-tile__link"${
+        /^https?:\/\//i.test(project.link)
+          ? ' target="_blank" rel="noopener noreferrer"'
+          : ''
+      }>${tileInner}</a>`
     : tileInner;
   return `
     <article class="project-item" data-project-id="${project.id}">

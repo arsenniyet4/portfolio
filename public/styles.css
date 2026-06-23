@@ -10,33 +10,51 @@
 }
 
 :root {
-  --color-bg: #f0f2f8;
+  --color-bg: #f4f5fb;
+  --color-bg-gradient-1: #eef0fb;
+  --color-bg-gradient-2: #f7f5ff;
   --color-surface: #ffffff;
-  --color-surface-hover: #eef0fb;
-  --color-border: #c8cde8;
+  --color-surface-hover: #f3f1ff;
+  --color-border: #dde0ee;
+  --color-border-strong: #c8cde8;
   --color-accent: #5348e8;
-  --color-accent-light: #5348e8;
-  --color-text-primary: #1a1d35;
-  --color-text-secondary: #555880;
+  --color-accent-light: #7d74ff;
+  --color-text-primary: #15172b;
+  --color-text-secondary: #5b5e7d;
+  --color-text-muted: #8a8eae;
 
-  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --top-panel-height: 64px;
-  --tile-aspect-ratio: 16 / 7;
+  --top-panel-height: 68px;
+  --tile-aspect-ratio: 16 / 9;
   --grid-gap: 28px;
-  --grid-columns: 3;
-  --content-padding: 48px;
-  --border-radius-tile: 12px;
-  --border-radius-tag: 20px;
+  --grid-columns: 2;
+  --content-padding: 56px;
+  --content-max-width: 908px;
+  --border-radius-tile: 16px;
+  --border-radius-tag: 999px;
 
-  --transition-speed: 0.25s;
+  --shadow-sm: 0 1px 2px rgba(20, 22, 50, 0.06);
+  --shadow-md: 0 4px 18px rgba(20, 22, 50, 0.08);
+  --shadow-lg: 0 18px 40px -12px rgba(83, 72, 232, 0.28),
+               0 4px 12px rgba(20, 22, 50, 0.08);
+
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-speed: 0.32s;
 }
 
 body {
   background-color: var(--color-bg);
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, var(--color-bg-gradient-2), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, var(--color-bg-gradient-1), transparent 55%);
+  background-attachment: fixed;
   color: var(--color-text-primary);
   font-family: var(--font-family);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* ============================================================
@@ -47,18 +65,21 @@ body {
   top: 0;
   z-index: 100;
   height: var(--top-panel-height);
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(200, 205, 232, 0.55);
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 0 var(--content-padding);
-  box-shadow: 0 2px 16px rgba(80, 90, 160, 0.12);
+  box-shadow: 0 1px 0 rgba(20, 22, 50, 0.03);
 }
 
 .top-panel__title {
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.005em;
   color: var(--color-text-primary);
 }
 
@@ -71,6 +92,8 @@ body {
    ============================================================ */
 .main-content {
   padding: var(--content-padding);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
 }
 
 /* ============================================================
@@ -90,6 +113,12 @@ body {
   text-decoration: none;
   color: inherit;
   width: 100%;
+  border-radius: var(--border-radius-tile);
+  outline: none;
+}
+
+.project-tile__link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(83, 72, 232, 0.35);
 }
 
 /* ============================================================
@@ -99,15 +128,15 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .project-item__name {
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   text-align: center;
 }
 
@@ -125,17 +154,18 @@ body {
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  transition: transform var(--transition-speed) ease,
-              box-shadow var(--transition-speed) ease,
-              border-color var(--transition-speed) ease,
-              background-color var(--transition-speed) ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-speed) var(--easing),
+              box-shadow var(--transition-speed) var(--easing),
+              border-color var(--transition-speed) var(--easing),
+              background-color var(--transition-speed) var(--easing);
 }
 
 .project-tile:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   background-color: var(--color-surface-hover);
   border-color: var(--color-accent);
-  box-shadow: 0 8px 32px rgba(83, 72, 232, 0.18);
+  box-shadow: var(--shadow-lg);
 }
 
 .project-tile--has-bg {
