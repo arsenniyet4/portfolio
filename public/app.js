@@ -9,7 +9,7 @@ const PROJECTS = [
     name: 'Goofy Snake',
     bgImage: 'images/goofy-snake.png',
     hideOverlay: true,
-    link: 'https://goofy-snake.duckdns.org/',
+    link: 'https://virlab.delightfulmushroom-935c5526.eastus.azurecontainerapps.io/goofy-snake/',
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ const PROJECTS = [
     name: 'Antivirus Server',
     bgImage: 'images/antivirus-server.png',
     hideOverlay: true,
-    link: 'https://virus-scanner.delightfulmushroom-935c5526.eastus.azurecontainerapps.io/',
+    link: 'https://virlab.delightfulmushroom-935c5526.eastus.azurecontainerapps.io/virus-scanner/',
   },
   {
     id: 4,
