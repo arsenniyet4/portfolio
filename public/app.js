@@ -17,7 +17,7 @@ const PROJECTS = [
     bgImage: 'proj-stock-alert-system/images/stock-alert-system-tile-bg.png',
     paddedBg: true,
     hideOverlay: true,
-    link: 'https://stock-alert-system.duckdns.org/',
+    link: 'https://virlab.delightfulmushroom-935c5526.eastus.azurecontainerapps.io/stock-alert-system/',
   },
   {
     id: 3,
