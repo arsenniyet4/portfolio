@@ -39,3 +39,9 @@ Thumbs.db
 # Build output (if added in future)
 dist/
 build/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
